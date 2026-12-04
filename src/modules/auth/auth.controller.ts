@@ -1,5 +1,6 @@
 import { AppError } from "../../utils/AppError.js";
-import { authService } from "./auth.service.js";import type { NextFunction, Request,Response } from "express";
+import { authService } from "./auth.service.js"; import type { NextFunction, Request, Response } from "express";
+
 const signUpUser = async (req: Request, res: Response,next:NextFunction) => { 
     const body = req.body;
     const errors: { field: string; message: string }[] = [];

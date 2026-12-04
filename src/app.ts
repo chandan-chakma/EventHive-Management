@@ -1,6 +1,7 @@
 import express from "express"
 import { authRouter } from "./modules/auth/auth.route.js";
 import globalErrorHandler from "./middleware/globalErrorHandler.js";
+import { eventRouter } from "./modules/events/event.route.js";
 const app = express()
 
 // middleware 
@@ -13,6 +14,8 @@ app.get('/', async (req, res) => {
 });
 
 app.use('/api/v1/auth', authRouter);
+
+app.use(`/api/v1/events`, eventRouter);
 
 
 app.use(globalErrorHandler)

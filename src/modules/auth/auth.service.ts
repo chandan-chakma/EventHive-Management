@@ -12,7 +12,7 @@ const createUserIntoDB = async (payload:IUser) => {
     const hashPassword = await bcrypt.hash(password, 10);
     const result = await pool.query(`
         INSERT INTO users(name,email,password,role)
-        Values($1,$2,$3,COALESCE ($4,'attendee')) ON CONFLICT  (email) DO NOTHING RETURNING id,name,email,role,created_at,updated_at
+        Values($1,$2,$3,COALESCE ($4,'attendee')) ON CONFLICT (email) DO NOTHING RETURNING id,name,email,role,created_at,updated_at
         `, [name, email, hashPassword, role]);
     return result;
 }
