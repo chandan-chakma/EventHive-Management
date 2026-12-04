@@ -21,6 +21,13 @@ const createEvents = async (req: Request, res: Response, next: NextFunction) => 
 
 const getEvents = async (req: Request, res: Response, next: NextFunction) => { 
     try {
+        const search = typeof req.query.search === 'string' ? req.query.search.trim() || undefined : undefined;
+        const result = await eventService.getEventsIntoDB(search);
+        return res.status(200).json({
+            success: true,
+            message: 'Events retrieved successfully',
+            data:result.rows
+        })
 
     }
     catch (error) { 
@@ -28,5 +35,6 @@ const getEvents = async (req: Request, res: Response, next: NextFunction) => {
     }
 }
 export const eventController = {
-    createEvents
+    createEvents,
+    getEvents
 }
