@@ -32,7 +32,6 @@ const signUpUser = async (req: Request, res: Response,next:NextFunction) => {
     }
 
     const role = body.role;
-    console.log(role)
     if (role !== undefined && role !== 'attendee' && role !== 'organizer') {
         return next(new AppError(400, "Validation Error", [
     { field: "role", message: "Role must be attendee or organizer" }
@@ -61,7 +60,43 @@ const signUpUser = async (req: Request, res: Response,next:NextFunction) => {
 
 }
 
+const loginUser = async (req: Request, res: Response, next: NextFunction) => { 
+    const body = req.body;
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+            return next(new AppError(400, "Validation Error", [
+                { field: "body", message: "Request body must be an object" }
+            ]));
+        }
+
+        if (typeof body.email !== "string" || !body.email.trim()) {
+            return next(new AppError(400, "Validation Error", [
+                { field: "email", message: "Email is required" }
+            ]));
+        }
+
+        if (typeof body.password !== "string" || !body.password) {
+            return next(new AppError(400, "Validation Error", [
+                { field: "password", message: "Password is required" }
+            ]));
+        }
+    try {
+       
+        const result = await authService.loginUserIntoDB(body);
+        
+        return res.status(200).json({
+            success: true,
+            message: 'Login successful',
+            data: result    
+        })
+    }
+    catch (error: unknown) {
+        next(error)
+    }
+   
+}
+
 export const authController = {
     signUpUser,
+    loginUser
 
 }

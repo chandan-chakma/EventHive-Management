@@ -12,7 +12,8 @@ app.get('/', async (req, res) => {
     console.log("server is running")
 });
 
-app.use('/api/v1/auth',authRouter)
+app.use('/api/v1/auth', authRouter);
+
 
 app.use(globalErrorHandler)
 export default app;

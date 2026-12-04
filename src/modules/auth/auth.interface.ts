@@ -1,5 +1,6 @@
+import type { Role } from "../../middleware/types/types.js";
 
-export type Role = "attendee" | "organizer";
+
 export interface IUser{ 
     name: string,
     email: string,

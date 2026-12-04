@@ -7,7 +7,6 @@ export class AppError extends Error {
         statusCode: number,
         message: string,
         errors:AppErrors[]=[]
-       
     ) { 
         super(message)
         this.name = "AppError";
