@@ -58,9 +58,18 @@ const updateEventFromDB = async (payload: Partial<Events>, id: string) => {
 
 }
 
+const deleteEventFromDB = async (id: string) => { 
+    const result = await pool.query(`
+        DELETE FROM events
+        WHERE id =$1
+        `, [id]);
+    return result
+}
+
 export const eventService = {
     createEventsIntoDB,
     getEventsFromDB,
     getSingleEventFromDB,
-    updateEventFromDB
+    updateEventFromDB,
+    deleteEventFromDB
 }
