@@ -22,7 +22,7 @@ const createEvents = async (req: Request, res: Response, next: NextFunction) => 
 const getEvents = async (req: Request, res: Response, next: NextFunction) => { 
     try {
         const search = typeof req.query.search === 'string' ? req.query.search.trim() || undefined : undefined;
-        const result = await eventService.getEventsIntoDB(search);
+        const result = await eventService.getEventsFromDB(search);
         return res.status(200).json({
             success: true,
             message: 'Events retrieved successfully',
@@ -34,7 +34,38 @@ const getEvents = async (req: Request, res: Response, next: NextFunction) => {
         next(error)
     }
 }
+
+const getSingleEvent = async (req: Request, res: Response,next:NextFunction) => { 
+    try {
+        const rawId = req.params.id;
+        const id = Number(rawId);
+        if (
+            !/^\d+$/.test(rawId as string) ||
+            !Number.isSafeInteger(id) ||
+            id < 1 ||
+            id > 2147483647
+        ) {
+            return next(new AppError(400, "Invalid event ID"));
+        }
+        const result = await eventService.getSingleEventFromDB(rawId as string);
+    
+        if (result.rowCount === 0) { 
+            return next(new AppError(404,'Event not found'))
+        }
+        
+        return res.status(200).json({
+            success: true,
+            message: 'Event retrieved successfully',
+            data: result.rows[0]
+        })
+
+    }
+    catch (error) { 
+        next(error)
+    }
+}
 export const eventController = {
     createEvents,
-    getEvents
+    getEvents,
+    getSingleEvent
 }

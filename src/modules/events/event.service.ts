@@ -12,7 +12,7 @@ const createEventsIntoDB = async (payload: Events,organizerId:number) => {
     return result;
 }
 
-const getEventsIntoDB = async (search?:string) => { 
+const getEventsFromDB = async (search?:string) => { 
     const result = await pool.query(`
         SELECT * FROM events
         WHERE (
@@ -25,7 +25,24 @@ const getEventsIntoDB = async (search?:string) => {
     return result;
 }
 
+const getSingleEventFromDB = async (id:string) => { 
+    const result = await pool.query(`
+        SELECT e.*,
+        json_build_object(
+        'id',u.id,
+        'name',u.name,
+        'email',u.email
+        ) AS organizer
+        FROM events AS e
+        JOIN users AS u ON u.id = e.organizer_id
+        WHERE e.id = $1
+        `, [id])
+    return result;
+
+}
+
 export const eventService = {
     createEventsIntoDB,
-    getEventsIntoDB
+    getEventsFromDB,
+    getSingleEventFromDB
 }
