@@ -41,8 +41,26 @@ const getSingleEventFromDB = async (id:string) => {
 
 }
 
+const updateEventFromDB = async (payload: Partial<Events>, id: string) => {
+    const { title, description, category, date, location, total_seats, price } = payload;
+    const result = pool.query(`
+        UPDATE events
+        SET 
+        title=COALESCE($1,title), 
+        description=COALESCE($2,description), category=COALESCE($3,category), 
+        date=COALESCE($4,date), 
+        location=COALESCE($5,location), total_seats=COALESCE($6,total_seats), 
+        price=COALESCE($7,price),
+        updated_at=NOW()
+        WHERE id=$8 RETURNING *
+        `, [title??null, description??null, category??null, date??null, location??null, total_seats??null, price??null, id])
+    return result 
+
+}
+
 export const eventService = {
     createEventsIntoDB,
     getEventsFromDB,
-    getSingleEventFromDB
+    getSingleEventFromDB,
+    updateEventFromDB
 }
