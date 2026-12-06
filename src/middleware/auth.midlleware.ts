@@ -10,6 +10,7 @@ const auth = (...roles: Role[]) => {
     return async (req: Request, res: Response, next: NextFunction) => { 
         try {
             const authHeader = req.headers.authorization;
+
             if (!authHeader) { 
                 return next(new AppError(401, "Unauthorized"));
             }

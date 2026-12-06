@@ -13,7 +13,6 @@ const globalErrorHandler=(err:any, req:Request, res:Response, next:NextFunction)
             ...(err.errors.length > 0 ? { errors: err.errors } : {})
         })
   }
-    console.error("Unhandled request error:", err);
   res.status(500).json({
     success: false,
     message:  "Internal Server Error",
