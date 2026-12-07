@@ -66,7 +66,7 @@ const getSingleEvent = async (req: Request, res: Response,next:NextFunction) => 
 }
 
 
-const updateEvent = async (req: Request, res: Response,next:NextFunction) => { 
+const updateEvent = async (req: Request, res: Response, next: NextFunction) => { 
     try {
         const rawId = req.params.id;
         const id = Number(rawId);
@@ -76,7 +76,9 @@ const updateEvent = async (req: Request, res: Response,next:NextFunction) => {
             id < 1 ||
             id > 2147483647
         ) {
-            return next(new AppError(400, " invalid id"));
+            return next(new AppError(400, "Validation Error", [
+            { field: "id", message: "Must be a positive integer" }
+        ]));
         }
          if (!req.user) {
             return next(new AppError(401, "Unauthorized"));
@@ -118,9 +120,28 @@ const updateEvent = async (req: Request, res: Response,next:NextFunction) => {
 }
 
 const deleteEvent = async (req: Request, res: Response, next: NextFunction) => { 
+    if (!req.user) {
+        return next(new AppError(401, "Unauthorized"));
+    }
     try {
         const id = req.params.id;
+        const eventResult = await eventService.getSingleEventFromDB(id as string);
+        const event = eventResult.rows[0];
+
+        if (!event) {
+            return next(new AppError(404, "Event not found"));
+        }
+
+        if (event.organizer_id !== req.user.id) {
+            return next(new AppError(403, "not the owner"));
+        }
         const result = await eventService.deleteEventFromDB(id as string);
+        if (result.rowCount === 0) { 
+             return next(new AppError(
+                400,
+                "event has confirmed bookings"
+            ));
+        }
         return res.status(200).json({
             success: true,
             message: 'Event deleted successfully',
