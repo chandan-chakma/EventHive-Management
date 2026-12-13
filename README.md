@@ -7,8 +7,6 @@ A TypeScript and Express REST API for community events and ticket bookings. It u
 - **Live API:** https://event-management-nine-jet.vercel.app/
 - **Interview video:** https://drive.google.com/drive/folders/17fxajl91T4LmGqxfQgMVBHAuhca7ty7D?usp=sharing
 
-Replace both placeholders before submitting the project. The video link should be viewable by anyone with the link.
-
 ## Technology
 
 - Node.js LTS
