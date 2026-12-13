@@ -95,7 +95,6 @@ const getBookingsIntoDB = async (id:number) => {
 }
 
 const cancelBookingsIntoDB = async (bookingId: number, userId: number) => {
-    console.log(bookingId)
     const client = await pool.connect();
     let transactionStarted = false;
 

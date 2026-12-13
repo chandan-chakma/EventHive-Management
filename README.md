@@ -4,8 +4,8 @@ A TypeScript and Express REST API for community events and ticket bookings. It u
 
 ## Project links
 
-- **Live API:** `TODO: replace with your deployed API URL`
-- **Interview video:** `TODO: replace with your public or unlisted video link`
+- **Live API:** https://event-management-nine-jet.vercel.app/
+- **Interview video:** https://drive.google.com/drive/folders/17fxajl91T4LmGqxfQgMVBHAuhca7ty7D?usp=sharing
 
 Replace both placeholders before submitting the project. The video link should be viewable by anyone with the link.
 
@@ -53,12 +53,12 @@ Do not commit `.env` or share its secrets. `.env.example` contains placeholders 
 
 ## Environment variables
 
-| Variable | Required | Description |
-|---|---:|---|
-| `DATABASE_URL` | Yes | PostgreSQL connection string |
-| `JWT_SECRET` | Yes | Secret used to sign and verify JWTs |
-| `JWT_EXPIRES_IN` | No | Token lifetime; defaults to `7d` |
-| `PORT` | No | HTTP port; defaults to `3000` |
+| Variable         | Required | Description                         |
+| ---------------- | -------: | ----------------------------------- |
+| `DATABASE_URL`   |      Yes | PostgreSQL connection string        |
+| `JWT_SECRET`     |      Yes | Secret used to sign and verify JWTs |
+| `JWT_EXPIRES_IN` |       No | Token lifetime; defaults to `7d`    |
+| `PORT`           |       No | HTTP port; defaults to `3000`       |
 
 Example:
 
@@ -200,7 +200,7 @@ Request:
   "date": "2026-12-10T10:00:00.000Z",
   "location": "Dhaka Tech Hub",
   "total_seats": 50,
-  "price": 1500.00
+  "price": 1500.0
 }
 ```
 
@@ -378,4 +378,3 @@ Errors: **400** invalid ID or event already passed; **401** missing/invalid toke
 ## Database notes
 
 The application initializes `users`, `events`, and `bookings` tables when it starts. The schema enforces foreign keys and checks for event capacity, available seats, non-negative prices, positive ticket counts, and valid booking statuses. Booking operations update seat counts transactionally.
-
