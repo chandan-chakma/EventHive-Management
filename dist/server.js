@@ -24126,7 +24126,6 @@ var pool = new Pool({
 });
 var initDB = async () => {
   try {
-    console.log("event managment database connected");
     await pool.query(`
             CREATE TABLE IF NOT EXISTS users(
             id SERIAL PRIMARY KEY,
